@@ -118,7 +118,8 @@ function renderMods(){
 }
 function renderCards(){
   const done=st.picks.map(q=>q.m);
-  const p=MODS.filter(m=>!done.includes(m.id)).flatMap(m=>Q.filter(q=>q.m===m.id)).map(q=>q.id).sort(()=>Math.random()-.5);
+  const p=MODS.filter(m=>!done.includes(m.id)).flatMap(m=>Q.filter(q=>q.m===m.id)).map(q=>q.id);
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
   st.deck=p;
   $("#cards").innerHTML=p.map((id,i)=>`<button class="cardbtn" data-i="${i}" aria-label="Card ${i+1}">${i+1}</button>`).join("");
 }
