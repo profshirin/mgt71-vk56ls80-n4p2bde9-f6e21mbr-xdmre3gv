@@ -11,7 +11,7 @@
    IDEA: a deck of face-down exam cards dealt on a table
    PICTURE: the card table itself, numbered navy cards that flip to a question
    COLOUR and TYPE: UC San Diego navy and gold on white; Source Serif titles, Source Sans body
-   LAYOUT: top bar for grader and student, card table, then the two drawn questions with timer and scoring */
+   LAYOUT: top bar, card table, then the two drawn questions with the timer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2c);--ink:light-dark(#14202f,#eef1f6);--mut:light-dark(#5b6778,#a9b4c4);--navy:#182B49;--gold:#C69214;--card:light-dark(#182B49,#24406b);--line:light-dark(#dfe3ea,#2a3953);--soft:light-dark(#f4f6f9,#16233a);--ok:light-dark(#1d6b3a,#7fd39b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -74,21 +74,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header class="top">
-  <div><h1>MGT 71 oral exam</h1><p>Six minutes. Two questions from two different modules.</p></div>
-  <div class="who">
-    <div><label for="grader">Examiner</label><input id="grader" placeholder="Your name"></div>
-    <div><label for="student">Student</label><input id="student" placeholder="Student name or PID"></div>
-  </div>
+  <div><h1>MGT 71 oral exam</h1><p>Two questions from two different modules, 3 minutes each.</p></div>
 </header>
-<nav aria-label="Views">
-  <button data-view="exam" aria-pressed="true">Exam</button>
-  <button data-view="rubric" aria-pressed="false">Rubric</button>
-  <button data-view="library" aria-pressed="false">Question library</button>
-  <button data-view="log" aria-pressed="false">Results log</button>
-</nav>
 
 <main>
-<section id="v-exam" class="band">
+<section class="band">
   <h2 id="stepTitle">Draw 1. Student picks a card</h2>
   <div id="tableWrap" class="hide">
     <div class="table" id="cards" aria-label="Face down question cards"></div>
@@ -96,65 +86,19 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   </div>
   <div class="qs" id="qs"></div>
   <div class="bar" id="timerBar">
-    <span class="clock" id="clock">6:00</span>
-    <button class="pri" id="tStart">Start timer</button>
+    <span id="qlabel" style="font-weight:600">Question 1</span>
+    <span class="clock" id="clock">3:00</span>
+    <button class="pri" id="tStart">Start question 1</button>
     <button id="tReset">Reset timer</button>
-    <button id="notesBtn" aria-pressed="false">Show examiner notes</button>
+    <button id="next">Next student</button>
     <span class="cue" id="cue" aria-live="polite"></span>
   </div>
-  <p class="hint">Examiner notes stay hidden by default so you can share this screen with the student. Turn them on only when you are not sharing.</p>
+  <div class="bar"><button id="resetUsed">Put all questions back in the deck</button><span class="toast" id="toast" aria-live="polite"></span></div>
+  <p class="hint">Share this screen with the student. Key points for each question are in the examiner PDF. Record grades in the shared Google Sheet.</p>
 
-  <div class="score">
-    <h2>Score</h2>
-    <div class="grid2" id="scoreBox"></div>
-    <div class="total" id="total">Total 0 / 20</div>
-    <label for="comment">Comment for the record</label>
-    <textarea id="comment" placeholder="Short note on strengths and gaps"></textarea>
-    <div class="bar">
-      <button class="pri" id="save">Save result</button>
-      <button id="next">Next student</button>
-      <span class="toast" id="toast" aria-live="polite"></span>
-    </div>
-  </div>
 </section>
 
-<section id="v-rubric" class="band hide">
-  <h2>Grading rubric</h2>
-  <p>Each question is worth 10 points, for 20 points total. Score each question on the three criteria below.</p>
-  <div class="scroll"><table class="rub stack">
-    <thead><tr><th>Criterion</th><th>Full credit</th><th>Partial credit</th><th>Little or no credit</th></tr></thead>
-    <tbody>
-      <tr><td>Concept accuracy (4)</td><td>4. Defines the idea correctly and uses course terms the way the notes do.</td><td>2 to 3. Mostly right with a small error or a vague definition.</td><td>0 to 1. Wrong idea, mixes up terms, or no answer.</td></tr>
-      <tr><td>Application and example (3)</td><td>3. Gives a fitting example or applies the idea to the scenario in the question.</td><td>1 to 2. Example is generic, or only partly fits.</td><td>0. No example or the example does not fit.</td></tr>
-      <tr><td>Reasoning and clarity (3)</td><td>3. Explains why, links cause and effect, and answers a follow up well.</td><td>1 to 2. States the answer but the why is thin or needs heavy prompting.</td><td>0. Cannot explain the reasoning.</td></tr>
-    </tbody>
-  </table></div>
-  <h3 style="margin-top:22px">Examiner guidance</h3>
-  <ul>
-    <li>The deck mixes all modules, so the student does not know which module a card is from. The second deck leaves out the module already drawn.</li>
-    <li>Give the student about 3 minutes per question. Move on at the 3 minute cue even if the first answer is not done.</li>
-    <li>You may ask one short follow up per question, such as "Can you give an example?" or "Why does that happen?"</li>
-    <li>Do not give hints that contain the answer. Rephrasing the question once is fine.</li>
-    <li>Students may not use notes, slides or other windows. Calculators are not needed.</li>
-    <li>Score right after the student leaves, while the answer is fresh.</li>
-  </ul>
-</section>
 
-<section id="v-library" class="band hide">
-  <h2>Question library</h2>
-  <div class="bar"><input id="search" placeholder="Search questions" aria-label="Search questions"><select id="libMod" aria-label="Filter by module"><option value="">All modules</option></select><span id="libCount" class="hint"></span></div>
-  <ol class="lib" id="lib"></ol>
-</section>
-
-<section id="v-log" class="band hide">
-  <h2>Results log</h2>
-  <p class="hint">Results are saved in this browser only. Copy them into the shared grade sheet at the end of each shift.</p>
-  <div class="bar"><button class="pri" id="copyCsv">Copy as CSV</button><button id="resetUsed">Reset used questions</button><button id="clearLog">Clear log</button><span class="toast" id="logToast" aria-live="polite"></span></div>
-  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Time</th><th>Examiner</th><th>Student</th><th>Question 1</th><th>Question 2</th><th>Q1</th><th>Q2</th><th>Total</th><th>Comment</th></tr></thead><tbody id="logBody"></tbody></table></div>
-  <label for="csvBox" style="display:block;margin-top:16px">CSV text (select all and copy if the button does not work)</label>
-  <textarea id="csvBox" readonly style="min-height:120px"></textarea>
-  <div id="confirmClear" class="hide notes"><p>Clear every saved result in this browser? This cannot be undone.</p><button id="yesClear">Yes, clear</button> <button id="noClear">Cancel</button></div>
-</section>
 </main>
 
 <script>
@@ -163,128 +107,13 @@ const MODS=[
  {id:1,name:"Module 1",sub:"Operations strategy and process analysis"},
  {id:2,name:"Module 2",sub:"Process capacity and flow"},
  {id:3,name:"Module 3",sub:"Inventory, queueing, lean and quality"}];
-const Q=[
-[1,"Explain what an operations strategy is and how it supports a company's competitive priorities. Use a company you know.","Fit between what customers value (cost, quality, speed, flexibility, variety) and what operations can deliver; trade offs; a fitting company example"],
-[1,"What does it mean that operations involve trade offs? Give an example of a company that gave up one priority to win on another.","Cannot be best on every dimension at once; e.g. Costco gives up variety for low cost; Zara pays more for speed"],
-[1,"Explain the operations frontier. What does it mean for a company to be on the frontier versus inside it?","Frontier is the best combos current technology allows; inside means inefficiency and room to improve on both dimensions at once"],
-[1,"How can a company move its operations frontier outward? Give an example.","Process or technology innovation, new business model; example such as Toyota production system or Amazon automation"],
-[1,"Compare a job shop and a line flow process. When does each make sense?","Job shop for low volume, high variety, flexible; line flow for high volume, standard products, efficient; product process fit"],
-[1,"Explain the product process matrix. What happens when a company sits far off the diagonal?","Match volume and variety to process type; off diagonal means too costly or too inflexible for the market"],
-[1,"A custom furniture maker grows into a high volume seller. How should its process change, and what does it give up?","Move toward batch or line flow, standard designs, lower unit cost; gives up customization and flexibility"],
-[1,"Define flow rate, flow time and inventory in a process. Give a simple example of each.","Flow rate is units per time; flow time is time a unit spends in the process; inventory is units inside; clear example"],
-[1,"State Little's Law in words and explain why it is useful to managers.","Average inventory equals flow rate times flow time; know two, find the third; links speed, volume and capital"],
-[1,"Little's Law works for many kinds of flow units. Give two examples that are not physical products.","Patients, customers, loan applications, dollars, gym members, students; units must be consistent"],
-[1,"A coffee shop wants shorter customer waits but wants to serve the same number of customers per hour. Using Little's Law, what has to change?","Same flow rate, so the number of customers in the shop must drop for flow time to drop"],
-[1,"A restaurant doubles its throughput while the number of customers inside stays the same. What happens to the average time a customer spends there? Why?","Flow time is cut in half; inventory over flow rate"],
-[1,"What assumptions does Little's Law rely on? When could it give a misleading answer?","Long run averages, stable system where inflow equals outflow, consistent units; not for one customer or a short busy window"],
-[1,"What is inventory turnover, and what does a high turnover tell you about a business?","Cost of goods sold divided by average inventory; inventory moves fast, less money tied up, shorter time on shelf"],
-[1,"Explain the link between inventory turnover and how long an item sits in inventory.","Time in inventory is roughly one year divided by turns; this is Little's Law applied to inventory"],
-[1,"Why might a grocery store have much higher inventory turnover than a jewelry store? Is higher turnover always better?","Perishables and steady demand versus slow high value goods; very high turns can mean stockouts and lost sales"],
-[1,"Why do companies care about how much inventory they hold? Name some costs of holding too much.","Tied up capital, storage, obsolescence, spoilage, damage; inventory can hide process problems"],
-[1,"Why is inventory turnover measured with cost of goods sold rather than sales revenue?","Inventory is valued at cost; using revenue mixes in the markup and overstates turns"],
-[1,"Explain in plain terms what Economic Value Added (EVA) measures.","Operating profit after charging for the cost of all capital used; whether the firm creates value for investors"],
-[1,"How can operations decisions increase a company's EVA? Give an example.","Lower inventory and fewer assets reduce the capital charge; better margins raise profit; example such as faster inventory turns"],
-[1,"A company reports a profit but has negative EVA. What does that tell you?","It earns less than its cost of capital; profitable on paper but destroying value"],
-[1,"How does cutting inventory affect a company's capital and its EVA?","Less capital tied up means a lower capital charge, so EVA rises if profit holds"],
-[1,"What is a process flow diagram, and what does it show?","Activities, buffers where units wait, flow of units, resources; helps find where time and inventory build up"],
-[1,"Why do process analysts separate activities from buffers where units wait?","Much of flow time is waiting, not work; buffers show where to improve"],
-[1,"Pick a service you use, such as a clinic or a DMV. Describe it as a process. What are the flow units, the resources, and where does inventory build up?","Correct flow unit, resources, steps, and where people wait; applies course language"],
-[1,"What is the difference between efficiency and responsiveness as competitive priorities? Give a company example of each.","Efficiency is low cost with stable volume; responsiveness is speed and flexibility to changing demand; fitting examples"],
-[1,"How does Costco use operations to support a low cost strategy?","Limited product range, bulk packs, warehouse format, high inventory turns, low handling cost"],
-[1,"How does Zara's operations strategy differ from a traditional apparel retailer?","Speed and responsiveness, small batches, frequent new designs, close control of production; accepts higher unit cost"],
-[1,"Why is \"be the best at everything\" not an operations strategy?","Trade offs exist; strategy means choosing which priorities to win on and designing operations to match"],
-[1,"What does it mean for operations to be aligned with the business strategy? What happens when they are not aligned?","Process design supports what customers value; misfit raises cost or fails customers"],
-[1,"How do customer expectations shape the design of a process? Use an example.","What customers value decides process choices such as speed, variety, staffing; fitting example"],
-[1,"Starbucks offers many custom drinks. How does this variety affect its operations?","More complexity, longer and more variable flow time, need for flexible staff and equipment; a trade off with speed and cost"],
-[1,"What is the difference between average flow time and the time one specific customer spends in the process? Why do managers use averages?","Individual times vary; averages describe the system and are what Little's Law uses"],
-[1,"Inventory builds up between steps of a process. Give two reasons why.","Steps work at different rates, variability, batching, waiting for the next resource"],
-[1,"How would you explain to a manager that reducing flow time can free up cash?","At the same flow rate, shorter flow time means less work in process, so less money tied up"],
-[1,"A hospital wants fewer patients waiting in its emergency room. Using Little's Law, what levers does it have?","With the same arrival flow, cut flow time through faster care or fewer waits; fewer patients inside"],
-
-[2,"Define the capacity of a resource and the capacity of a whole process.","Maximum output per unit of time; process capacity equals the capacity of its slowest resource"],
-[2,"What is a bottleneck, and how do you find it?","Resource with the lowest capacity, or highest implied utilization; it limits process output"],
-[2,"Why does speeding up a step that is not the bottleneck fail to increase process capacity?","Output is limited by the slowest step; the faster step just waits or builds inventory"],
-[2,"Explain the difference between process capacity and flow rate. When are they different?","Flow rate is the lower of demand and capacity; they differ when demand is below capacity"],
-[2,"What does it mean for a process to be demand constrained versus capacity constrained? Give an example of each.","Demand below capacity means output follows demand; demand above capacity means output is set by the bottleneck; examples"],
-[2,"Define utilization. Why is it often below 100%?","Flow rate divided by capacity; non bottlenecks have idle time, and demand may be below capacity"],
-[2,"What is implied utilization, and why can it be above 100%? What does that signal?","Demand divided by capacity; above 100% means the resource cannot keep up and a queue grows"],
-[2,"When a process is capacity constrained, which resource runs at 100% utilization? Explain why.","The bottleneck; it is always busy, other steps have idle time"],
-[2,"How does adding a second worker to a step change that step's capacity? What else could happen in the process?","Capacity roughly doubles if work is parallel; the bottleneck may move to another step"],
-[2,"After you fix the bottleneck, what usually happens next?","The bottleneck shifts to the next slowest step; improvement is an ongoing cycle"],
-[2,"Explain the difference between theoretical flow time and actual flow time.","Theoretical is the sum of activity times on the longest path with no waiting; actual includes waiting"],
-[2,"What is flow time efficiency? What does a low value tell you?","Theoretical flow time divided by actual flow time; low means most time is waiting"],
-[2,"Why do many service processes have very low flow time efficiency? Give an example.","Waiting, hand offs, approvals, batching of paperwork; e.g. loan approval or license renewal"],
-[2,"What is the critical path in a process with activities that run in parallel?","The longest path through the process; it sets the theoretical flow time"],
-[2,"If you speed up an activity that is not on the critical path, what happens to flow time? Why?","Flow time does not change unless that path becomes the longest"],
-[2,"Explain the difference between the bottleneck and the critical path. Can they be different steps?","Bottleneck limits capacity; critical path sets flow time; yes, they can differ"],
-[2,"What is effective capacity, and how does it differ from the capacity you would calculate on paper?","Capacity after breaks, setups, downtime and other losses; usually lower than the paper number"],
-[2,"Give three reasons why a resource's effective capacity may be lower than its theoretical capacity.","Breaks, setups or changeovers, maintenance, breakdowns, absences, rework"],
-[2,"A bubble tea shop has long lunch lines. How would you decide whether to hire another worker or buy a faster machine?","Find the bottleneck first; add capacity there; compare cost per unit of added capacity against demand"],
-[2,"Why would a manager look at idle time at non bottleneck steps? What could they do with it?","Idle time shows slack; move tasks from the bottleneck, cross train, balance the work"],
-[2,"Explain in simple terms why an unbalanced process wastes capacity.","Some steps sit idle waiting on the slowest; spreading work more evenly raises output with the same people"],
-[2,"How can cross training workers help a process's capacity?","Flexible workers can move to the bottleneck when needed; less idle time, better balance"],
-[2,"You are hired to analyze a new process. What would you measure first, and why?","Map the flow, activity times, resources, capacity per step, demand; then find the bottleneck"],
-[2,"When a process makes several products that use resources differently, why is it harder to find the bottleneck?","Workload depends on the product mix; compare total demand on each resource with its capacity"],
-[2,"What happens to inventory in front of the bottleneck when demand is higher than capacity?","It keeps growing over time; customers wait longer"],
-[2,"Why can it be a mistake to keep every worker busy 100% of the time?","Non bottlenecks overproduce and build inventory without raising output; no room for variability"],
-[2,"How does moving some work from the bottleneck to another step help the process?","Bottleneck time per unit drops, so process capacity rises, as long as the other step has slack"],
-[2,"A loan approval takes 10 days but only 2 hours of real work. What does this tell you, and what would you change?","Very low flow time efficiency; cut waits and hand offs, run steps in parallel, remove approvals"],
-[2,"How does running activities in parallel instead of in sequence affect flow time?","Flow time can drop because it depends on the longest path, not the sum of all steps"],
-[2,"Compare two ways to raise capacity at the bottleneck, adding a resource versus reducing activity time. What are the pros and cons?","Both raise capacity; adding costs money; reducing time needs process changes such as removing work or setups"],
-[2,"A clinic adds staff at check in, but patients still wait just as long. What could explain this?","Check in was not the bottleneck; the limit may be doctors or rooms; waiting moved downstream"],
-[2,"Why is the bottleneck said to set the pace of the whole process?","Everything downstream can only go as fast as the bottleneck releases units"],
-[2,"Conceptually, how do you find the capacity of a step that has several workers?","Number of workers divided by activity time per unit, in consistent units"],
-[2,"What role does demand play when deciding whether to add capacity?","Adding capacity only helps if demand is higher than current capacity; otherwise it adds idle time"],
-[2,"Think about a government service like a license renewal office. What process changes could cut customer flow time without adding staff?","Move steps online, remove steps, run steps in parallel, fewer hand offs, reduce waiting"],
-[2,"Why should managers look at both capacity and flow time when redesigning a process?","They measure different things; a change can raise capacity without cutting flow time or the reverse"],
-
-[3,"What problem does the EOQ model solve? What two costs does it balance?","How much to order each time; balances ordering or setup cost against holding cost"],
-[3,"If the cost to place an order goes up, what happens to the EOQ? Why?","EOQ rises; order less often in larger amounts to spread the higher order cost"],
-[3,"If the cost to hold inventory goes up, what happens to the EOQ? Why?","EOQ falls; order smaller amounts more often to keep less stock"],
-[3,"Why is total cost fairly flat near the EOQ? Why does that matter in practice?","Small changes in order size change total cost very little; a rounded order size is fine"],
-[3,"What is a reorder point, and what determines it?","Stock level that triggers an order; demand during lead time plus any safety stock"],
-[3,"What is safety stock, and why do companies hold it?","Extra stock to cover uncertain demand or lead time; protects against stockouts"],
-[3,"How does a longer or less reliable lead time affect the reorder point?","Reorder point rises; more demand to cover and more safety stock needed"],
-[3,"Explain the difference between cycle inventory and safety inventory.","Cycle comes from ordering in batches and is used up between orders; safety is a buffer for uncertainty"],
-[3,"Think about a surfboard shop like Radical Waves. What goes wrong if it orders too few boards at a time? Too many?","Too few means many orders and high ordering cost, or stockouts; too many means high holding cost and capital tied up"],
-[3,"Why do lines form even when average capacity is higher than average demand?","Variability in arrivals and service times; short bursts exceed capacity"],
-[3,"What happens to waiting time as utilization gets close to 100%?","Waiting time grows very fast, not in a straight line; small utilization increases cause big delays"],
-[3,"Explain arrival rate and service rate. What must be true about them for a line to stay under control?","Customers arriving per time and served per time per server; total service capacity must be above the arrival rate"],
-[3,"Name two sources of variability in a waiting line and one way a manager can reduce each.","Arrivals, reduced by appointments or reservations; service time, reduced by standard work or simpler options"],
-[3,"What is pooling, and why does it reduce waiting time? Give an example.","Sharing one line or resource across servers; idle servers help others; e.g. one line for fitting rooms or checkout at a GAP store"],
-[3,"Why does one line feeding several cashiers usually work better than a separate line for each cashier?","Pooling; no server idles while others have a line; less waiting and fairer order"],
-[3,"A manager wants every server busy 98% of the time. What would you warn them about?","Waits become very long and unstable at very high utilization; some slack is needed for variability"],
-[3,"Besides adding servers, name ways to reduce how long customers wait in line.","Reduce variability, faster service, appointments, pooling, shift demand away from peaks"],
-[3,"Service capacity cannot be stored like inventory. How does that affect waiting lines?","Idle time in slow periods cannot be saved for peaks; lines form at peak times"],
-[3,"What is the main idea behind lean operations?","Remove waste, keep work flowing, make only what is needed, improve continuously"],
-[3,"Name three of Ohno's seven wastes and give a service example of each.","Overproduction, waiting, transport, overprocessing, inventory, motion, defects; fitting service examples"],
-[3,"Why is overproduction often called the worst waste?","It creates other wastes such as inventory, transport and hidden defects"],
-[3,"What is just in time (JIT)? What are its benefits and risks?","Produce or receive only when needed; low inventory and faster problem detection; risk from supply disruptions"],
-[3,"Why does lean favor small batch sizes?","Less inventory, shorter flow time, defects found sooner, more responsive"],
-[3,"What is the trade off when you reduce batch size? How can a company make small batches practical?","More setups; cut setup time so small batches are affordable"],
-[3,"What is Heijunka, or level production, and why does it help a process?","Smooth the volume and mix of work over time; steady load on upstream steps and suppliers"],
-[3,"Lean says inventory hides problems. What does that mean?","High stock covers defects, breakdowns and delays; lowering it exposes problems so they get fixed"],
-[3,"Pick a process from your daily life and point out the waste in it using lean ideas.","Names specific wastes correctly and suggests a sensible fix"],
-[3,"Name three of Garvin's dimensions of quality and explain them using one product.","Any three of performance, features, reliability, conformance, durability, serviceability, aesthetics, perceived quality, with a fitting product"],
-[3,"Why might two customers judge the quality of the same product very differently? Use Garvin's dimensions.","Customers weigh dimensions differently; one cares about performance, another about aesthetics or reliability"],
-[3,"What is statistical process control (SPC), and why do companies use it?","Monitoring a process over time with data to spot unusual variation and act before defects pile up"],
-[3,"Explain the difference between common cause and assignable cause variation.","Common cause is built in random noise; assignable cause has a specific fixable source"],
-[3,"What does a control chart show? What do the control limits mean?","Measurements over time with a center line and limits based on normal process variation; points outside signal a problem"],
-[3,"Besides a point outside the control limits, name a pattern on a control chart that suggests something is wrong.","Run of points on one side of the center, steady trend up or down, unusual cycles"],
-[3,"What is the difference between control limits and specification limits?","Control limits come from the process's own variation; specification limits come from customer or design needs"],
-[3,"Should a manager adjust a process every time a measurement comes in above average? Why or why not?","No; reacting to common cause noise adds variation; act only on real signals"],
-[3,"How are lean operations and quality management connected?","Defects are waste; small batches and stopping to fix problems improve quality; both aim at continuous improvement"]
-].map((r,i)=>({id:i+1,m:r[0],t:r[1],k:r[2]}));
+const Q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("W1sxLCAiRXhwbGFpbiB3aGF0IGFuIG9wZXJhdGlvbnMgc3RyYXRlZ3kgaXMgYW5kIGhvdyBpdCBzdXBwb3J0cyBhIGNvbXBhbnkncyBjb21wZXRpdGl2ZSBwcmlvcml0aWVzLiBVc2UgYSBjb21wYW55IHlvdSBrbm93LiJdLCBbMSwgIldoYXQgZG9lcyBpdCBtZWFuIHRoYXQgb3BlcmF0aW9ucyBpbnZvbHZlIHRyYWRlIG9mZnM/IEdpdmUgYW4gZXhhbXBsZSBvZiBhIGNvbXBhbnkgdGhhdCBnYXZlIHVwIG9uZSBwcmlvcml0eSB0byB3aW4gb24gYW5vdGhlci4iXSwgWzEsICJFeHBsYWluIHRoZSBvcGVyYXRpb25zIGZyb250aWVyLiBXaGF0IGRvZXMgaXQgbWVhbiBmb3IgYSBjb21wYW55IHRvIGJlIG9uIHRoZSBmcm9udGllciB2ZXJzdXMgaW5zaWRlIGl0PyJdLCBbMSwgIkhvdyBjYW4gYSBjb21wYW55IG1vdmUgaXRzIG9wZXJhdGlvbnMgZnJvbnRpZXIgb3V0d2FyZD8gR2l2ZSBhbiBleGFtcGxlLiJdLCBbMSwgIkNvbXBhcmUgYSBqb2Igc2hvcCBhbmQgYSBsaW5lIGZsb3cgcHJvY2Vzcy4gV2hlbiBkb2VzIGVhY2ggbWFrZSBzZW5zZT8iXSwgWzEsICJFeHBsYWluIHRoZSBwcm9kdWN0IHByb2Nlc3MgbWF0cml4LiBXaGF0IGhhcHBlbnMgd2hlbiBhIGNvbXBhbnkgc2l0cyBmYXIgb2ZmIHRoZSBkaWFnb25hbD8iXSwgWzEsICJBIGN1c3RvbSBmdXJuaXR1cmUgbWFrZXIgZ3Jvd3MgaW50byBhIGhpZ2ggdm9sdW1lIHNlbGxlci4gSG93IHNob3VsZCBpdHMgcHJvY2VzcyBjaGFuZ2UsIGFuZCB3aGF0IGRvZXMgaXQgZ2l2ZSB1cD8iXSwgWzEsICJEZWZpbmUgZmxvdyByYXRlLCBmbG93IHRpbWUgYW5kIGludmVudG9yeSBpbiBhIHByb2Nlc3MuIEdpdmUgYSBzaW1wbGUgZXhhbXBsZSBvZiBlYWNoLiJdLCBbMSwgIlN0YXRlIExpdHRsZSdzIExhdyBpbiB3b3JkcyBhbmQgZXhwbGFpbiB3aHkgaXQgaXMgdXNlZnVsIHRvIG1hbmFnZXJzLiJdLCBbMSwgIkxpdHRsZSdzIExhdyB3b3JrcyBmb3IgbWFueSBraW5kcyBvZiBmbG93IHVuaXRzLiBHaXZlIHR3byBleGFtcGxlcyB0aGF0IGFyZSBub3QgcGh5c2ljYWwgcHJvZHVjdHMuIl0sIFsxLCAiQSBjb2ZmZWUgc2hvcCB3YW50cyBzaG9ydGVyIGN1c3RvbWVyIHdhaXRzIGJ1dCB3YW50cyB0byBzZXJ2ZSB0aGUgc2FtZSBudW1iZXIgb2YgY3VzdG9tZXJzIHBlciBob3VyLiBVc2luZyBMaXR0bGUncyBMYXcsIHdoYXQgaGFzIHRvIGNoYW5nZT8iXSwgWzEsICJBIHJlc3RhdXJhbnQgZG91YmxlcyBpdHMgdGhyb3VnaHB1dCB3aGlsZSB0aGUgbnVtYmVyIG9mIGN1c3RvbWVycyBpbnNpZGUgc3RheXMgdGhlIHNhbWUuIFdoYXQgaGFwcGVucyB0byB0aGUgYXZlcmFnZSB0aW1lIGEgY3VzdG9tZXIgc3BlbmRzIHRoZXJlPyBXaHk/Il0sIFsxLCAiV2hhdCBhc3N1bXB0aW9ucyBkb2VzIExpdHRsZSdzIExhdyByZWx5IG9uPyBXaGVuIGNvdWxkIGl0IGdpdmUgYSBtaXNsZWFkaW5nIGFuc3dlcj8iXSwgWzEsICJXaGF0IGlzIGludmVudG9yeSB0dXJub3ZlciwgYW5kIHdoYXQgZG9lcyBhIGhpZ2ggdHVybm92ZXIgdGVsbCB5b3UgYWJvdXQgYSBidXNpbmVzcz8iXSwgWzEsICJFeHBsYWluIHRoZSBsaW5rIGJldHdlZW4gaW52ZW50b3J5IHR1cm5vdmVyIGFuZCBob3cgbG9uZyBhbiBpdGVtIHNpdHMgaW4gaW52ZW50b3J5LiJdLCBbMSwgIldoeSBtaWdodCBhIGdyb2Nlcnkgc3RvcmUgaGF2ZSBtdWNoIGhpZ2hlciBpbnZlbnRvcnkgdHVybm92ZXIgdGhhbiBhIGpld2Vscnkgc3RvcmU/IElzIGhpZ2hlciB0dXJub3ZlciBhbHdheXMgYmV0dGVyPyJdLCBbMSwgIldoeSBkbyBjb21wYW5pZXMgY2FyZSBhYm91dCBob3cgbXVjaCBpbnZlbnRvcnkgdGhleSBob2xkPyBOYW1lIHNvbWUgY29zdHMgb2YgaG9sZGluZyB0b28gbXVjaC4iXSwgWzEsICJXaHkgaXMgaW52ZW50b3J5IHR1cm5vdmVyIG1lYXN1cmVkIHdpdGggY29zdCBvZiBnb29kcyBzb2xkIHJhdGhlciB0aGFuIHNhbGVzIHJldmVudWU/Il0sIFsxLCAiRXhwbGFpbiBpbiBwbGFpbiB0ZXJtcyB3aGF0IEVjb25vbWljIFZhbHVlIEFkZGVkIChFVkEpIG1lYXN1cmVzLiJdLCBbMSwgIkhvdyBjYW4gb3BlcmF0aW9ucyBkZWNpc2lvbnMgaW5jcmVhc2UgYSBjb21wYW55J3MgRVZBPyBHaXZlIGFuIGV4YW1wbGUuIl0sIFsxLCAiQSBjb21wYW55IHJlcG9ydHMgYSBwcm9maXQgYnV0IGhhcyBuZWdhdGl2ZSBFVkEuIFdoYXQgZG9lcyB0aGF0IHRlbGwgeW91PyJdLCBbMSwgIkhvdyBkb2VzIGN1dHRpbmcgaW52ZW50b3J5IGFmZmVjdCBhIGNvbXBhbnkncyBjYXBpdGFsIGFuZCBpdHMgRVZBPyJdLCBbMSwgIldoYXQgaXMgYSBwcm9jZXNzIGZsb3cgZGlhZ3JhbSwgYW5kIHdoYXQgZG9lcyBpdCBzaG93PyJdLCBbMSwgIldoeSBkbyBwcm9jZXNzIGFuYWx5c3RzIHNlcGFyYXRlIGFjdGl2aXRpZXMgZnJvbSBidWZmZXJzIHdoZXJlIHVuaXRzIHdhaXQ/Il0sIFsxLCAiUGljayBhIHNlcnZpY2UgeW91IHVzZSwgc3VjaCBhcyBhIGNsaW5pYyBvciBhIERNVi4gRGVzY3JpYmUgaXQgYXMgYSBwcm9jZXNzLiBXaGF0IGFyZSB0aGUgZmxvdyB1bml0cywgdGhlIHJlc291cmNlcywgYW5kIHdoZXJlIGRvZXMgaW52ZW50b3J5IGJ1aWxkIHVwPyJdLCBbMSwgIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBlZmZpY2llbmN5IGFuZCByZXNwb25zaXZlbmVzcyBhcyBjb21wZXRpdGl2ZSBwcmlvcml0aWVzPyBHaXZlIGEgY29tcGFueSBleGFtcGxlIG9mIGVhY2guIl0sIFsxLCAiSG93IGRvZXMgQ29zdGNvIHVzZSBvcGVyYXRpb25zIHRvIHN1cHBvcnQgYSBsb3cgY29zdCBzdHJhdGVneT8iXSwgWzEsICJIb3cgZG9lcyBaYXJhJ3Mgb3BlcmF0aW9ucyBzdHJhdGVneSBkaWZmZXIgZnJvbSBhIHRyYWRpdGlvbmFsIGFwcGFyZWwgcmV0YWlsZXI/Il0sIFsxLCAiV2h5IGlzIFwiYmUgdGhlIGJlc3QgYXQgZXZlcnl0aGluZ1wiIG5vdCBhbiBvcGVyYXRpb25zIHN0cmF0ZWd5PyJdLCBbMSwgIldoYXQgZG9lcyBpdCBtZWFuIGZvciBvcGVyYXRpb25zIHRvIGJlIGFsaWduZWQgd2l0aCB0aGUgYnVzaW5lc3Mgc3RyYXRlZ3k/IFdoYXQgaGFwcGVucyB3aGVuIHRoZXkgYXJlIG5vdCBhbGlnbmVkPyJdLCBbMSwgIkhvdyBkbyBjdXN0b21lciBleHBlY3RhdGlvbnMgc2hhcGUgdGhlIGRlc2lnbiBvZiBhIHByb2Nlc3M/IFVzZSBhbiBleGFtcGxlLiJdLCBbMSwgIlN0YXJidWNrcyBvZmZlcnMgbWFueSBjdXN0b20gZHJpbmtzLiBIb3cgZG9lcyB0aGlzIHZhcmlldHkgYWZmZWN0IGl0cyBvcGVyYXRpb25zPyJdLCBbMSwgIldoYXQgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiBhdmVyYWdlIGZsb3cgdGltZSBhbmQgdGhlIHRpbWUgb25lIHNwZWNpZmljIGN1c3RvbWVyIHNwZW5kcyBpbiB0aGUgcHJvY2Vzcz8gV2h5IGRvIG1hbmFnZXJzIHVzZSBhdmVyYWdlcz8iXSwgWzEsICJJbnZlbnRvcnkgYnVpbGRzIHVwIGJldHdlZW4gc3RlcHMgb2YgYSBwcm9jZXNzLiBHaXZlIHR3byByZWFzb25zIHdoeS4iXSwgWzEsICJIb3cgd291bGQgeW91IGV4cGxhaW4gdG8gYSBtYW5hZ2VyIHRoYXQgcmVkdWNpbmcgZmxvdyB0aW1lIGNhbiBmcmVlIHVwIGNhc2g/Il0sIFsxLCAiQSBob3NwaXRhbCB3YW50cyBmZXdlciBwYXRpZW50cyB3YWl0aW5nIGluIGl0cyBlbWVyZ2VuY3kgcm9vbS4gVXNpbmcgTGl0dGxlJ3MgTGF3LCB3aGF0IGxldmVycyBkb2VzIGl0IGhhdmU/Il0sIFsyLCAiRGVmaW5lIHRoZSBjYXBhY2l0eSBvZiBhIHJlc291cmNlIGFuZCB0aGUgY2FwYWNpdHkgb2YgYSB3aG9sZSBwcm9jZXNzLiJdLCBbMiwgIldoYXQgaXMgYSBib3R0bGVuZWNrLCBhbmQgaG93IGRvIHlvdSBmaW5kIGl0PyJdLCBbMiwgIldoeSBkb2VzIHNwZWVkaW5nIHVwIGEgc3RlcCB0aGF0IGlzIG5vdCB0aGUgYm90dGxlbmVjayBmYWlsIHRvIGluY3JlYXNlIHByb2Nlc3MgY2FwYWNpdHk/Il0sIFsyLCAiRXhwbGFpbiB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHByb2Nlc3MgY2FwYWNpdHkgYW5kIGZsb3cgcmF0ZS4gV2hlbiBhcmUgdGhleSBkaWZmZXJlbnQ/Il0sIFsyLCAiV2hhdCBkb2VzIGl0IG1lYW4gZm9yIGEgcHJvY2VzcyB0byBiZSBkZW1hbmQgY29uc3RyYWluZWQgdmVyc3VzIGNhcGFjaXR5IGNvbnN0cmFpbmVkPyBHaXZlIGFuIGV4YW1wbGUgb2YgZWFjaC4iXSwgWzIsICJEZWZpbmUgdXRpbGl6YXRpb24uIFdoeSBpcyBpdCBvZnRlbiBiZWxvdyAxMDAlPyJdLCBbMiwgIldoYXQgaXMgaW1wbGllZCB1dGlsaXphdGlvbiwgYW5kIHdoeSBjYW4gaXQgYmUgYWJvdmUgMTAwJT8gV2hhdCBkb2VzIHRoYXQgc2lnbmFsPyJdLCBbMiwgIldoZW4gYSBwcm9jZXNzIGlzIGNhcGFjaXR5IGNvbnN0cmFpbmVkLCB3aGljaCByZXNvdXJjZSBydW5zIGF0IDEwMCUgdXRpbGl6YXRpb24/IEV4cGxhaW4gd2h5LiJdLCBbMiwgIkhvdyBkb2VzIGFkZGluZyBhIHNlY29uZCB3b3JrZXIgdG8gYSBzdGVwIGNoYW5nZSB0aGF0IHN0ZXAncyBjYXBhY2l0eT8gV2hhdCBlbHNlIGNvdWxkIGhhcHBlbiBpbiB0aGUgcHJvY2Vzcz8iXSwgWzIsICJBZnRlciB5b3UgZml4IHRoZSBib3R0bGVuZWNrLCB3aGF0IHVzdWFsbHkgaGFwcGVucyBuZXh0PyJdLCBbMiwgIkV4cGxhaW4gdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGVvcmV0aWNhbCBmbG93IHRpbWUgYW5kIGFjdHVhbCBmbG93IHRpbWUuIl0sIFsyLCAiV2hhdCBpcyBmbG93IHRpbWUgZWZmaWNpZW5jeT8gV2hhdCBkb2VzIGEgbG93IHZhbHVlIHRlbGwgeW91PyJdLCBbMiwgIldoeSBkbyBtYW55IHNlcnZpY2UgcHJvY2Vzc2VzIGhhdmUgdmVyeSBsb3cgZmxvdyB0aW1lIGVmZmljaWVuY3k/IEdpdmUgYW4gZXhhbXBsZS4iXSwgWzIsICJXaGF0IGlzIHRoZSBjcml0aWNhbCBwYXRoIGluIGEgcHJvY2VzcyB3aXRoIGFjdGl2aXRpZXMgdGhhdCBydW4gaW4gcGFyYWxsZWw/Il0sIFsyLCAiSWYgeW91IHNwZWVkIHVwIGFuIGFjdGl2aXR5IHRoYXQgaXMgbm90IG9uIHRoZSBjcml0aWNhbCBwYXRoLCB3aGF0IGhhcHBlbnMgdG8gZmxvdyB0aW1lPyBXaHk/Il0sIFsyLCAiRXhwbGFpbiB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBib3R0bGVuZWNrIGFuZCB0aGUgY3JpdGljYWwgcGF0aC4gQ2FuIHRoZXkgYmUgZGlmZmVyZW50IHN0ZXBzPyJdLCBbMiwgIldoYXQgaXMgZWZmZWN0aXZlIGNhcGFjaXR5LCBhbmQgaG93IGRvZXMgaXQgZGlmZmVyIGZyb20gdGhlIGNhcGFjaXR5IHlvdSB3b3VsZCBjYWxjdWxhdGUgb24gcGFwZXI/Il0sIFsyLCAiR2l2ZSB0aHJlZSByZWFzb25zIHdoeSBhIHJlc291cmNlJ3MgZWZmZWN0aXZlIGNhcGFjaXR5IG1heSBiZSBsb3dlciB0aGFuIGl0cyB0aGVvcmV0aWNhbCBjYXBhY2l0eS4iXSwgWzIsICJBIGJ1YmJsZSB0ZWEgc2hvcCBoYXMgbG9uZyBsdW5jaCBsaW5lcy4gSG93IHdvdWxkIHlvdSBkZWNpZGUgd2hldGhlciB0byBoaXJlIGFub3RoZXIgd29ya2VyIG9yIGJ1eSBhIGZhc3RlciBtYWNoaW5lPyJdLCBbMiwgIldoeSB3b3VsZCBhIG1hbmFnZXIgbG9vayBhdCBpZGxlIHRpbWUgYXQgbm9uIGJvdHRsZW5lY2sgc3RlcHM/IFdoYXQgY291bGQgdGhleSBkbyB3aXRoIGl0PyJdLCBbMiwgIkV4cGxhaW4gaW4gc2ltcGxlIHRlcm1zIHdoeSBhbiB1bmJhbGFuY2VkIHByb2Nlc3Mgd2FzdGVzIGNhcGFjaXR5LiJdLCBbMiwgIkhvdyBjYW4gY3Jvc3MgdHJhaW5pbmcgd29ya2VycyBoZWxwIGEgcHJvY2VzcydzIGNhcGFjaXR5PyJdLCBbMiwgIllvdSBhcmUgaGlyZWQgdG8gYW5hbHl6ZSBhIG5ldyBwcm9jZXNzLiBXaGF0IHdvdWxkIHlvdSBtZWFzdXJlIGZpcnN0LCBhbmQgd2h5PyJdLCBbMiwgIldoZW4gYSBwcm9jZXNzIG1ha2VzIHNldmVyYWwgcHJvZHVjdHMgdGhhdCB1c2UgcmVzb3VyY2VzIGRpZmZlcmVudGx5LCB3aHkgaXMgaXQgaGFyZGVyIHRvIGZpbmQgdGhlIGJvdHRsZW5lY2s/Il0sIFsyLCAiV2hhdCBoYXBwZW5zIHRvIGludmVudG9yeSBpbiBmcm9udCBvZiB0aGUgYm90dGxlbmVjayB3aGVuIGRlbWFuZCBpcyBoaWdoZXIgdGhhbiBjYXBhY2l0eT8iXSwgWzIsICJXaHkgY2FuIGl0IGJlIGEgbWlzdGFrZSB0byBrZWVwIGV2ZXJ5IHdvcmtlciBidXN5IDEwMCUgb2YgdGhlIHRpbWU/Il0sIFsyLCAiSG93IGRvZXMgbW92aW5nIHNvbWUgd29yayBmcm9tIHRoZSBib3R0bGVuZWNrIHRvIGFub3RoZXIgc3RlcCBoZWxwIHRoZSBwcm9jZXNzPyJdLCBbMiwgIkEgbG9hbiBhcHByb3ZhbCB0YWtlcyAxMCBkYXlzIGJ1dCBvbmx5IDIgaG91cnMgb2YgcmVhbCB3b3JrLiBXaGF0IGRvZXMgdGhpcyB0ZWxsIHlvdSwgYW5kIHdoYXQgd291bGQgeW91IGNoYW5nZT8iXSwgWzIsICJIb3cgZG9lcyBydW5uaW5nIGFjdGl2aXRpZXMgaW4gcGFyYWxsZWwgaW5zdGVhZCBvZiBpbiBzZXF1ZW5jZSBhZmZlY3QgZmxvdyB0aW1lPyJdLCBbMiwgIkNvbXBhcmUgdHdvIHdheXMgdG8gcmFpc2UgY2FwYWNpdHkgYXQgdGhlIGJvdHRsZW5lY2ssIGFkZGluZyBhIHJlc291cmNlIHZlcnN1cyByZWR1Y2luZyBhY3Rpdml0eSB0aW1lLiBXaGF0IGFyZSB0aGUgcHJvcyBhbmQgY29ucz8iXSwgWzIsICJBIGNsaW5pYyBhZGRzIHN0YWZmIGF0IGNoZWNrIGluLCBidXQgcGF0aWVudHMgc3RpbGwgd2FpdCBqdXN0IGFzIGxvbmcuIFdoYXQgY291bGQgZXhwbGFpbiB0aGlzPyJdLCBbMiwgIldoeSBpcyB0aGUgYm90dGxlbmVjayBzYWlkIHRvIHNldCB0aGUgcGFjZSBvZiB0aGUgd2hvbGUgcHJvY2Vzcz8iXSwgWzIsICJDb25jZXB0dWFsbHksIGhvdyBkbyB5b3UgZmluZCB0aGUgY2FwYWNpdHkgb2YgYSBzdGVwIHRoYXQgaGFzIHNldmVyYWwgd29ya2Vycz8iXSwgWzIsICJXaGF0IHJvbGUgZG9lcyBkZW1hbmQgcGxheSB3aGVuIGRlY2lkaW5nIHdoZXRoZXIgdG8gYWRkIGNhcGFjaXR5PyJdLCBbMiwgIlRoaW5rIGFib3V0IGEgZ292ZXJubWVudCBzZXJ2aWNlIGxpa2UgYSBsaWNlbnNlIHJlbmV3YWwgb2ZmaWNlLiBXaGF0IHByb2Nlc3MgY2hhbmdlcyBjb3VsZCBjdXQgY3VzdG9tZXIgZmxvdyB0aW1lIHdpdGhvdXQgYWRkaW5nIHN0YWZmPyJdLCBbMiwgIldoeSBzaG91bGQgbWFuYWdlcnMgbG9vayBhdCBib3RoIGNhcGFjaXR5IGFuZCBmbG93IHRpbWUgd2hlbiByZWRlc2lnbmluZyBhIHByb2Nlc3M/Il0sIFszLCAiV2hhdCBwcm9ibGVtIGRvZXMgdGhlIEVPUSBtb2RlbCBzb2x2ZT8gV2hhdCB0d28gY29zdHMgZG9lcyBpdCBiYWxhbmNlPyJdLCBbMywgIklmIHRoZSBjb3N0IHRvIHBsYWNlIGFuIG9yZGVyIGdvZXMgdXAsIHdoYXQgaGFwcGVucyB0byB0aGUgRU9RPyBXaHk/Il0sIFszLCAiSWYgdGhlIGNvc3QgdG8gaG9sZCBpbnZlbnRvcnkgZ29lcyB1cCwgd2hhdCBoYXBwZW5zIHRvIHRoZSBFT1E/IFdoeT8iXSwgWzMsICJXaHkgaXMgdG90YWwgY29zdCBmYWlybHkgZmxhdCBuZWFyIHRoZSBFT1E/IFdoeSBkb2VzIHRoYXQgbWF0dGVyIGluIHByYWN0aWNlPyJdLCBbMywgIldoYXQgaXMgYSByZW9yZGVyIHBvaW50LCBhbmQgd2hhdCBkZXRlcm1pbmVzIGl0PyJdLCBbMywgIldoYXQgaXMgc2FmZXR5IHN0b2NrLCBhbmQgd2h5IGRvIGNvbXBhbmllcyBob2xkIGl0PyJdLCBbMywgIkhvdyBkb2VzIGEgbG9uZ2VyIG9yIGxlc3MgcmVsaWFibGUgbGVhZCB0aW1lIGFmZmVjdCB0aGUgcmVvcmRlciBwb2ludD8iXSwgWzMsICJFeHBsYWluIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gY3ljbGUgaW52ZW50b3J5IGFuZCBzYWZldHkgaW52ZW50b3J5LiJdLCBbMywgIlRoaW5rIGFib3V0IGEgc3VyZmJvYXJkIHNob3AgbGlrZSBSYWRpY2FsIFdhdmVzLiBXaGF0IGdvZXMgd3JvbmcgaWYgaXQgb3JkZXJzIHRvbyBmZXcgYm9hcmRzIGF0IGEgdGltZT8gVG9vIG1hbnk/Il0sIFszLCAiV2h5IGRvIGxpbmVzIGZvcm0gZXZlbiB3aGVuIGF2ZXJhZ2UgY2FwYWNpdHkgaXMgaGlnaGVyIHRoYW4gYXZlcmFnZSBkZW1hbmQ/Il0sIFszLCAiV2hhdCBoYXBwZW5zIHRvIHdhaXRpbmcgdGltZSBhcyB1dGlsaXphdGlvbiBnZXRzIGNsb3NlIHRvIDEwMCU/Il0sIFszLCAiRXhwbGFpbiBhcnJpdmFsIHJhdGUgYW5kIHNlcnZpY2UgcmF0ZS4gV2hhdCBtdXN0IGJlIHRydWUgYWJvdXQgdGhlbSBmb3IgYSBsaW5lIHRvIHN0YXkgdW5kZXIgY29udHJvbD8iXSwgWzMsICJOYW1lIHR3byBzb3VyY2VzIG9mIHZhcmlhYmlsaXR5IGluIGEgd2FpdGluZyBsaW5lIGFuZCBvbmUgd2F5IGEgbWFuYWdlciBjYW4gcmVkdWNlIGVhY2guIl0sIFszLCAiV2hhdCBpcyBwb29saW5nLCBhbmQgd2h5IGRvZXMgaXQgcmVkdWNlIHdhaXRpbmcgdGltZT8gR2l2ZSBhbiBleGFtcGxlLiJdLCBbMywgIldoeSBkb2VzIG9uZSBsaW5lIGZlZWRpbmcgc2V2ZXJhbCBjYXNoaWVycyB1c3VhbGx5IHdvcmsgYmV0dGVyIHRoYW4gYSBzZXBhcmF0ZSBsaW5lIGZvciBlYWNoIGNhc2hpZXI/Il0sIFszLCAiQSBtYW5hZ2VyIHdhbnRzIGV2ZXJ5IHNlcnZlciBidXN5IDk4JSBvZiB0aGUgdGltZS4gV2hhdCB3b3VsZCB5b3Ugd2FybiB0aGVtIGFib3V0PyJdLCBbMywgIkJlc2lkZXMgYWRkaW5nIHNlcnZlcnMsIG5hbWUgd2F5cyB0byByZWR1Y2UgaG93IGxvbmcgY3VzdG9tZXJzIHdhaXQgaW4gbGluZS4iXSwgWzMsICJTZXJ2aWNlIGNhcGFjaXR5IGNhbm5vdCBiZSBzdG9yZWQgbGlrZSBpbnZlbnRvcnkuIEhvdyBkb2VzIHRoYXQgYWZmZWN0IHdhaXRpbmcgbGluZXM/Il0sIFszLCAiV2hhdCBpcyB0aGUgbWFpbiBpZGVhIGJlaGluZCBsZWFuIG9wZXJhdGlvbnM/Il0sIFszLCAiTmFtZSB0aHJlZSBvZiBPaG5vJ3Mgc2V2ZW4gd2FzdGVzIGFuZCBnaXZlIGEgc2VydmljZSBleGFtcGxlIG9mIGVhY2guIl0sIFszLCAiV2h5IGlzIG92ZXJwcm9kdWN0aW9uIG9mdGVuIGNhbGxlZCB0aGUgd29yc3Qgd2FzdGU/Il0sIFszLCAiV2hhdCBpcyBqdXN0IGluIHRpbWUgKEpJVCk/IFdoYXQgYXJlIGl0cyBiZW5lZml0cyBhbmQgcmlza3M/Il0sIFszLCAiV2h5IGRvZXMgbGVhbiBmYXZvciBzbWFsbCBiYXRjaCBzaXplcz8iXSwgWzMsICJXaGF0IGlzIHRoZSB0cmFkZSBvZmYgd2hlbiB5b3UgcmVkdWNlIGJhdGNoIHNpemU/IEhvdyBjYW4gYSBjb21wYW55IG1ha2Ugc21hbGwgYmF0Y2hlcyBwcmFjdGljYWw/Il0sIFszLCAiV2hhdCBpcyBIZWlqdW5rYSwgb3IgbGV2ZWwgcHJvZHVjdGlvbiwgYW5kIHdoeSBkb2VzIGl0IGhlbHAgYSBwcm9jZXNzPyJdLCBbMywgIkxlYW4gc2F5cyBpbnZlbnRvcnkgaGlkZXMgcHJvYmxlbXMuIFdoYXQgZG9lcyB0aGF0IG1lYW4/Il0sIFszLCAiUGljayBhIHByb2Nlc3MgZnJvbSB5b3VyIGRhaWx5IGxpZmUgYW5kIHBvaW50IG91dCB0aGUgd2FzdGUgaW4gaXQgdXNpbmcgbGVhbiBpZGVhcy4iXSwgWzMsICJOYW1lIHRocmVlIG9mIEdhcnZpbidzIGRpbWVuc2lvbnMgb2YgcXVhbGl0eSBhbmQgZXhwbGFpbiB0aGVtIHVzaW5nIG9uZSBwcm9kdWN0LiJdLCBbMywgIldoeSBtaWdodCB0d28gY3VzdG9tZXJzIGp1ZGdlIHRoZSBxdWFsaXR5IG9mIHRoZSBzYW1lIHByb2R1Y3QgdmVyeSBkaWZmZXJlbnRseT8gVXNlIEdhcnZpbidzIGRpbWVuc2lvbnMuIl0sIFszLCAiV2hhdCBpcyBzdGF0aXN0aWNhbCBwcm9jZXNzIGNvbnRyb2wgKFNQQyksIGFuZCB3aHkgZG8gY29tcGFuaWVzIHVzZSBpdD8iXSwgWzMsICJFeHBsYWluIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gY29tbW9uIGNhdXNlIGFuZCBhc3NpZ25hYmxlIGNhdXNlIHZhcmlhdGlvbi4iXSwgWzMsICJXaGF0IGRvZXMgYSBjb250cm9sIGNoYXJ0IHNob3c/IFdoYXQgZG8gdGhlIGNvbnRyb2wgbGltaXRzIG1lYW4/Il0sIFszLCAiQmVzaWRlcyBhIHBvaW50IG91dHNpZGUgdGhlIGNvbnRyb2wgbGltaXRzLCBuYW1lIGEgcGF0dGVybiBvbiBhIGNvbnRyb2wgY2hhcnQgdGhhdCBzdWdnZXN0cyBzb21ldGhpbmcgaXMgd3JvbmcuIl0sIFszLCAiV2hhdCBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIGNvbnRyb2wgbGltaXRzIGFuZCBzcGVjaWZpY2F0aW9uIGxpbWl0cz8iXSwgWzMsICJTaG91bGQgYSBtYW5hZ2VyIGFkanVzdCBhIHByb2Nlc3MgZXZlcnkgdGltZSBhIG1lYXN1cmVtZW50IGNvbWVzIGluIGFib3ZlIGF2ZXJhZ2U/IFdoeSBvciB3aHkgbm90PyJdLCBbMywgIkhvdyBhcmUgbGVhbiBvcGVyYXRpb25zIGFuZCBxdWFsaXR5IG1hbmFnZW1lbnQgY29ubmVjdGVkPyJdXQ=="),c=>c.charCodeAt(0)))).map((r,i)=>({id:i+1,m:r[0],t:r[1]}));
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const CRIT=[["Concept accuracy",4],["Application and example",3],["Reasoning and clarity",3]];
-let st={mod:null,picks:[],scores:[[null,null,null],[null,null,null]],notes:false};
+let st={picks:[]};
 let used=store.get("mgt71_used",[]);
-let log=store.get("mgt71_log",[]);
-$("#grader").value=store.get("mgt71_grader","");
-$("#grader").addEventListener("input",e=>store.set("mgt71_grader",e.target.value));
 
 function renderMods(){
   const step=st.picks.length;
@@ -301,52 +130,28 @@ function renderCards(){
   $("#cardHint").textContent=(st.picks.length?"This deck holds only the two modules not drawn yet. ":"This deck mixes all three modules. ")+"Ask the student to say a card number, then click it.";
 }
 function renderQs(){
-  $("#qs").innerHTML=st.picks.map((q,i)=>`<article class="q"><div class="tag">Question ${i+1} · ${MODS[q.m-1].name}, ${esc(MODS[q.m-1].sub)} · #${q.id}</div><p class="text">${esc(q.t)}</p>${st.notes?`<div class="notes"><strong>Look for</strong><ul>${q.k.split("; ").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</article>`).join("");
-  renderScore();
+  $("#qs").innerHTML=st.picks.map((q,i)=>`<article class="q"><div class="tag">Question ${i+1} · ${MODS[q.m-1].name}, ${esc(MODS[q.m-1].sub)} · #${q.id}</div><p class="text">${esc(q.t)}</p></article>`).join("");
 }
-function renderScore(){
-  $("#scoreBox").innerHTML=[0,1].map(qi=>`<div><h3>Question ${qi+1}${st.picks[qi]?" · #"+st.picks[qi].id:""}</h3>${CRIT.map((c,ci)=>`<div class="crit"><span>${c[0]} (${c[1]})</span><div class="pts">${Array.from({length:c[1]+1},(_,v)=>`<button data-q="${qi}" data-c="${ci}" data-v="${v}" aria-pressed="${st.scores[qi][ci]===v}">${v}</button>`).join("")}</div></div>`).join("")}<div class="hint">Subtotal ${sub(qi)} / 10</div></div>`).join("");
-  $("#total").textContent=`Total ${sub(0)+sub(1)} / 20`;
-}
-const sub=qi=>st.scores[qi].reduce((a,b)=>a+(b||0),0);
 
 $("#cards").addEventListener("click",e=>{const b=e.target.closest(".cardbtn");if(!b)return;const q=Q.find(x=>x.id===st.deck[+b.dataset.i]);st.picks.push(q);used.push(q.id);store.set("mgt71_used",used);renderMods();renderQs()});
-$("#scoreBox").addEventListener("click",e=>{const b=e.target.closest(".pts button");if(!b)return;st.scores[+b.dataset.q][+b.dataset.c]=+b.dataset.v;renderScore()});
-$("#notesBtn").addEventListener("click",e=>{st.notes=!st.notes;e.target.setAttribute("aria-pressed",st.notes);e.target.textContent=st.notes?"Hide examiner notes":"Show examiner notes";renderQs()});
 
-let left=360,tick=null;
-function drawClock(){const m=Math.floor(Math.abs(left)/60),s=String(Math.abs(left)%60).padStart(2,"0");const c=$("#clock");c.textContent=(left<0?"+":"")+m+":"+s;c.className="clock"+(left<=0?" over":left<=180?" warn":"");$("#cue").textContent=left<=0?"Time is up. Thank the student and end.":left<=180?"Move to question 2 if you have not yet.":""}
-$("#tStart").addEventListener("click",e=>{if(tick){clearInterval(tick);tick=null;e.target.textContent="Resume timer"}else{tick=setInterval(()=>{left--;drawClock()},1000);e.target.textContent="Pause timer"}});
-$("#tReset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=360;$("#tStart").textContent="Start timer";drawClock()});
+let left=180,tick=null,part=1;
+function drawClock(){const m=Math.floor(left/60),s=String(left%60).padStart(2,"0");const c=$("#clock");c.textContent=m+":"+s;c.className="clock"+(left<=0?" over":left<=30?" warn":"");$("#qlabel").textContent="Question "+part;$("#cue").textContent=left>0?"":part===1?"Time for question 1 is up. Move to question 2.":"Time is up. Thank the student and end."}
+function stop(){clearInterval(tick);tick=null}
+$("#tStart").addEventListener("click",e=>{
+  if(tick){stop();e.target.textContent="Resume";return}
+  if(left<=0){if(part===2)return;part=2;left=180;drawClock()}
+  tick=setInterval(()=>{left--;drawClock();if(left<=0){stop();$("#tStart").textContent=part===1?"Start question 2":"Done"}},1000);e.target.textContent="Pause"});
+$("#tReset").addEventListener("click",()=>{stop();left=180;part=1;$("#tStart").textContent="Start question 1";drawClock()});
 
-function reset(){st={mod:null,picks:[],scores:[[null,null,null],[null,null,null]],notes:st.notes};$("#student").value="";$("#comment").value="";$("#tReset").click();renderMods();renderQs()}
-$("#save").addEventListener("click",()=>{
-  const t=$("#toast");
-  if(st.picks.length<2){t.textContent="Draw both questions first.";return}
-  if(st.scores.flat().some(v=>v===null)){t.textContent="Score all six criteria first.";return}
-  log.push({time:new Date().toLocaleString(),grader:$("#grader").value.trim(),student:$("#student").value.trim(),q1:st.picks[0].id,q2:st.picks[1].id,s1:sub(0),s2:sub(1),total:sub(0)+sub(1),comment:$("#comment").value.trim()});
-  store.set("mgt71_log",log);renderLog();t.textContent="Saved. Click Next student when ready.";setTimeout(()=>t.textContent="",4000);
-});
+function reset(){st={picks:[]};$("#tReset").click();renderMods();renderQs()}
 $("#next").addEventListener("click",reset);
 
-function csv(){const h=["time","examiner","student","q1_id","q2_id","q1_score","q2_score","total","comment"];const c=v=>`"${String(v).replace(/"/g,'""')}"`;return [h.join(",")].concat(log.map(r=>[r.time,r.grader,r.student,r.q1,r.q2,r.s1,r.s2,r.total,r.comment].map(c).join(","))).join("\n")}
-function renderLog(){
-  $("#logBody").innerHTML=log.length?log.slice().reverse().map(r=>`<tr><td>${esc(r.time)}</td><td>${esc(r.grader)}</td><td>${esc(r.student)}</td><td>#${esc(r.q1)}</td><td>#${esc(r.q2)}</td><td class="n">${esc(r.s1)}</td><td class="n">${esc(r.s2)}</td><td class="n">${esc(r.total)}</td><td>${esc(r.comment)}</td></tr>`).join(""):`<tr><td colspan="9">No results saved yet on this computer.</td></tr>`;
-  $("#csvBox").value=csv();
-}
-$("#copyCsv").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv());$("#logToast").textContent="Copied."}catch(e){$("#csvBox").select();$("#logToast").textContent="Copy was blocked. The CSV text below is selected, press Ctrl or Cmd C."}});
-$("#resetUsed").addEventListener("click",()=>{used=[];store.set("mgt71_used",used);$("#logToast").textContent="All questions are back in the deck.";if(st.picks.length<2)renderCards()});
-$("#clearLog").addEventListener("click",()=>$("#confirmClear").classList.remove("hide"));
-$("#noClear").addEventListener("click",()=>$("#confirmClear").classList.add("hide"));
-$("#yesClear").addEventListener("click",()=>{log=[];store.set("mgt71_log",log);renderLog();$("#confirmClear").classList.add("hide")});
+$("#resetUsed").addEventListener("click",()=>{used=[];store.set("mgt71_used",used);$("#toast").textContent="All questions are back in the deck.";if(st.picks.length<2)renderCards()});
 
-$("#libMod").innerHTML+=MODS.map(m=>`<option value="${m.id}">${m.name}, ${esc(m.sub)}</option>`).join("");
-function renderLib(){const s=$("#search").value.toLowerCase(),m=+$("#libMod").value;const r=Q.filter(q=>(!m||q.m===m)&&(q.t+q.k).toLowerCase().includes(s));$("#libCount").textContent=`${r.length} of ${Q.length} questions`;$("#lib").innerHTML=r.map(q=>`<li value="${q.id}"><strong>${MODS[q.m-1].name}.</strong> ${esc(q.t)}<div class="kp">Look for ${esc(q.k)}</div></li>`).join("")}
-$("#search").addEventListener("input",renderLib);$("#libMod").addEventListener("change",renderLib);
 
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide",s.id!=="v-"+b.dataset.view))}));
 
-renderMods();renderQs();drawClock();renderLog();renderLib();
+renderMods();renderQs();drawClock();
 }
 </script>
 </body>
