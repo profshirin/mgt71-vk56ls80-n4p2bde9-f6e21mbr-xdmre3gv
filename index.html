@@ -82,19 +82,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <h2 id="stepTitle">Draw 1. Student picks a card</h2>
   <div id="tableWrap" class="hide">
     <div class="table" id="cards" aria-label="Face down question cards"></div>
-    <p class="hint" id="cardHint">Ask the student to say a card number. Click that card to reveal the question.</p>
   </div>
   <div class="qs" id="qs"></div>
   <div class="bar" id="timerBar">
-    <span id="qlabel" style="font-weight:600">Question 1</span>
     <span class="clock" id="clock">3:00</span>
-    <button class="pri" id="tStart">Start question 1</button>
+    <button class="pri" id="tStart">Start</button>
     <button id="tReset">Reset timer</button>
     <button id="next">Next student</button>
     <span class="cue" id="cue" aria-live="polite"></span>
   </div>
-  <div class="bar"><button id="resetUsed">Put all questions back in the deck</button><span class="toast" id="toast" aria-live="polite"></span></div>
-  <p class="hint">Share this screen with the student. Key points for each question are in the examiner PDF. Record grades in the shared Google Sheet.</p>
 
 </section>
 
@@ -113,7 +109,6 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let st={picks:[]};
-let used=store.get("mgt71_used",[]);
 
 function renderMods(){
   const step=st.picks.length;
@@ -121,33 +116,27 @@ function renderMods(){
   $("#tableWrap").classList.toggle("hide",step>=2);
   if(step<2)renderCards();
 }
-function pool(m){let p=Q.filter(q=>q.m===m&&!used.includes(q.id));if(!p.length){used=used.filter(id=>Q.find(q=>q.id===id).m!==m);store.set("mgt71_used",used);p=Q.filter(q=>q.m===m)}return p}
 function renderCards(){
   const done=st.picks.map(q=>q.m);
-  const p=MODS.filter(m=>!done.includes(m.id)).flatMap(m=>pool(m.id)).map(q=>q.id).sort(()=>Math.random()-.5);
+  const p=MODS.filter(m=>!done.includes(m.id)).flatMap(m=>Q.filter(q=>q.m===m.id)).map(q=>q.id).sort(()=>Math.random()-.5);
   st.deck=p;
   $("#cards").innerHTML=p.map((id,i)=>`<button class="cardbtn" data-i="${i}" aria-label="Card ${i+1}">${i+1}</button>`).join("");
-  $("#cardHint").textContent=(st.picks.length?"This deck holds only the two modules not drawn yet. ":"This deck mixes all three modules. ")+"Ask the student to say a card number, then click it.";
 }
 function renderQs(){
   $("#qs").innerHTML=st.picks.map((q,i)=>`<article class="q"><div class="tag">Question ${i+1} · ${MODS[q.m-1].name}, ${esc(MODS[q.m-1].sub)} · #${q.id}</div><p class="text">${esc(q.t)}</p></article>`).join("");
 }
 
-$("#cards").addEventListener("click",e=>{const b=e.target.closest(".cardbtn");if(!b)return;const q=Q.find(x=>x.id===st.deck[+b.dataset.i]);st.picks.push(q);used.push(q.id);store.set("mgt71_used",used);renderMods();renderQs()});
+$("#cards").addEventListener("click",e=>{const b=e.target.closest(".cardbtn");if(!b)return;const q=Q.find(x=>x.id===st.deck[+b.dataset.i]);st.picks.push(q);renderMods();renderQs()});
 
-let left=180,tick=null,part=1;
-function drawClock(){const m=Math.floor(left/60),s=String(left%60).padStart(2,"0");const c=$("#clock");c.textContent=m+":"+s;c.className="clock"+(left<=0?" over":left<=30?" warn":"");$("#qlabel").textContent="Question "+part;$("#cue").textContent=left>0?"":part===1?"Time for question 1 is up. Move to question 2.":"Time is up. Thank the student and end."}
+let left=180,tick=null;
+function drawClock(){const m=Math.floor(left/60),s=String(left%60).padStart(2,"0");const c=$("#clock");c.textContent=m+":"+s;c.className="clock"+(left<=0?" over":left<=30?" warn":"");$("#cue").textContent=left<=0?"Time is up.":""}
 function stop(){clearInterval(tick);tick=null}
-$("#tStart").addEventListener("click",e=>{
-  if(tick){stop();e.target.textContent="Resume";return}
-  if(left<=0){if(part===2)return;part=2;left=180;drawClock()}
-  tick=setInterval(()=>{left--;drawClock();if(left<=0){stop();$("#tStart").textContent=part===1?"Start question 2":"Done"}},1000);e.target.textContent="Pause"});
-$("#tReset").addEventListener("click",()=>{stop();left=180;part=1;$("#tStart").textContent="Start question 1";drawClock()});
+$("#tStart").addEventListener("click",e=>{if(left<=0)return;if(tick){stop();e.target.textContent="Resume";return}tick=setInterval(()=>{left--;drawClock();if(left<=0){stop();$("#tStart").textContent="Start"}},1000);e.target.textContent="Pause"});
+$("#tReset").addEventListener("click",()=>{stop();left=180;$("#tStart").textContent="Start";drawClock()});
 
 function reset(){st={picks:[]};$("#tReset").click();renderMods();renderQs()}
 $("#next").addEventListener("click",reset);
 
-$("#resetUsed").addEventListener("click",()=>{used=[];store.set("mgt71_used",used);$("#toast").textContent="All questions are back in the deck.";if(st.picks.length<2)renderCards()});
 
 
 
